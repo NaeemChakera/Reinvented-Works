@@ -33,6 +33,10 @@ The page includes:
 
 Every "Buy on Amazon" button uses the same URL. Search `index.html` for `amazon.com` and replace each one (there are 4) with the product listing URL.
 
+## After changing style.css or script.js
+
+`index.html` loads them as `/style.css?v=...` and `/script.js?v=...`. Change the date after `v=` whenever you edit either file, so browsers download the new version instead of a cached copy.
+
 ## Local Development
 
 Preview the site with a simple local server:
