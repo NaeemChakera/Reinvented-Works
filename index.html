@@ -1,736 +1,339 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reinvented Works — Dual Smart Switch Cover Plate</title>
-  <meta name="description" content="The flush-fit, 100% screwless cover plate for two smart switches side by side. No gaps, no screws, no inner mounting bracket. Designed for Kasa, Treatlife, and more." />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Reinvented Works — Dual Smart Switch Cover Plate" />
-  <meta property="og:description" content="Flush fit. Screwless. Seamless. The cover plate your smart switches deserve." />
-  <meta property="og:image" content="https://reinvented.works/images/01_hero_white_bg.png" />
-  <meta property="og:type" content="website" />
-
-  <!-- Fonts: Switzer (display) + Satoshi (body) from Fontshare -->
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-
+  <title>Reinvented Works — Screwless 2-Gang Smart Switch Plate</title>
+  <meta name="description" content="A flush-fit, screwless cover plate for two smart switches side by side. Made for Kasa / TP-Link, Treatlife, Lesim and G-Home switches." />
   <link rel="canonical" href="https://reinvented.works/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://reinvented.works/" />
+  <meta property="og:title" content="Reinvented Works — Screwless 2-Gang Smart Switch Plate" />
+  <meta property="og:description" content="Two smart switches. One flush, screwless plate." />
+  <meta property="og:image" content="https://reinvented.works/images/web/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Apply the saved or system theme before paint so the page doesn't flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@500,600,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ══════════ HEADER ══════════ -->
   <header class="header" id="header">
     <div class="header-inner container">
       <a href="/" class="logo-link" aria-label="Reinvented Works home">
-          <img src="/images/00_logo_straight_black.png" class="logo-img" alt="Reinvented Works logo" data-light="/images/00_logo_straight_black.png" data-dark="/images/00_logo_straight_white.png" />
-        <span class="sr-only">Reinvented Works</span>
+        <img src="/images/web/logo-black.png" class="logo-img" alt="Reinvented Works" width="560" height="114"
+             data-light="/images/web/logo-black.png" data-dark="/images/web/logo-white.png" />
       </a>
-      <!-- legacy svg placeholder
-      -->
 
       <nav class="nav" aria-label="Main navigation">
-        <a href="#design" class="nav-link">Design</a>
-        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#fit" class="nav-link">Why it fits</a>
+        <a href="#compatibility" class="nav-link">Compatibility</a>
         <a href="#install" class="nav-link">Install</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <a href="#" class="btn btn-primary">Shop Now</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"></button>
+        <a href="https://www.amazon.com/s?k=Reinvented+Works+switch+plate" class="btn btn-primary header-buy" target="_blank" rel="noopener">Buy on Amazon</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile nav -->
-    <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="#design" class="mobile-nav-link">Design</a>
-      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#fit" class="mobile-nav-link">Why it fits</a>
+      <a href="#compatibility" class="mobile-nav-link">Compatibility</a>
       <a href="#install" class="mobile-nav-link">Install</a>
-      <a href="#gallery" class="mobile-nav-link">Gallery</a>
       <a href="#faq" class="mobile-nav-link">FAQ</a>
-      <a href="#" class="btn btn-primary mobile-cta">Shop Now</a>
+      <a href="https://www.amazon.com/s?k=Reinvented+Works+switch+plate" class="btn btn-primary btn-lg mobile-cta" target="_blank" rel="noopener">Buy on Amazon</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
 
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero" id="hero">
+    <!-- HERO -->
+    <section class="hero">
       <div class="hero-inner container">
         <div class="hero-content">
-          <p class="hero-eyebrow">For Kasa · Treatlife · Lesim · G-Home</p>
-          <h1 class="hero-headline">Two switches.<br>One seamless plate.</h1>
-          <p class="hero-body">The world's first flush-fit, 100% screwless cover plate built for side-by-side smart switches. No gaps. No exposed hardware. Just a clean, glossy finish that disappears into your wall.</p>
-          <div class="hero-badges">
-            <span class="badge">128 × 128 mm</span>
-            <span class="badge">Screwless</span>
-            <span class="badge">Polycarbonate</span>
-            <span class="badge">Flush Mount</span>
-          </div>
+          <p class="eyebrow">For Kasa / TP-Link · Treatlife · Lesim · G-Home</p>
+          <h1 class="hero-headline">Two smart switches.<br>One flush plate.</h1>
+          <p class="hero-body">A screwless 2-gang cover plate shaped around your smart switches, so it sits flat against the wall with no gaps, no screws and no bracket.</p>
           <div class="hero-actions">
-            <a href="#" class="btn btn-primary btn-lg">Buy on Amazon</a>
-            <a href="#how-it-works" class="btn btn-ghost btn-lg">See how it works</a>
+            <a href="https://www.amazon.com/s?k=Reinvented+Works+switch+plate" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Buy on Amazon</a>
+            <a href="#compatibility" class="btn btn-ghost btn-lg">Check compatibility</a>
           </div>
+          <p class="hero-specs">Standard US 2-gang box · 128 × 128 mm · Glossy white</p>
         </div>
-        <div class="hero-image-wrap">
-          <div class="hero-image-glow"></div>
-          <img src="/images/01_hero_white_bg.png" alt="Reinvented Works Dual Smart Switch Cover Plate — clean white product shot" class="hero-image" width="600" height="600" />
+        <div class="hero-media">
+          <img src="/images/web/hero.webp" alt="Reinvented Works plate covering two white smart switches" class="hero-image" width="1200" height="1200" fetchpriority="high" />
         </div>
       </div>
     </section>
 
-    <!-- ══════════ PROBLEM STRIP ══════════ -->
-    <section class="problem-strip" aria-label="The problem we solve">
+    <!-- WHY IT FITS -->
+    <section class="fit-section" id="fit">
+      <div class="container fit-inner">
+        <div class="fit-content">
+          <p class="eyebrow">Why it fits</p>
+          <h2 class="section-title">Most plates stick out.<br>Ours sits flush.</h2>
+          <p class="section-subtitle">Most cover plates are made to loosely fit every switch, so they fit some well and others badly. Ours is shaped around the exact switches it covers.</p>
+          <ul class="check-list">
+            <li>
+              <strong>Flush to the wall</strong>
+              <span>No gap between the plate and the wall. It looks built in.</span>
+            </li>
+            <li>
+              <strong>100% screwless</strong>
+              <span>Nothing on the face of the plate but your switches.</span>
+            </li>
+            <li>
+              <strong>No inner bracket</strong>
+              <span>One piece that snaps straight onto the switches.</span>
+            </li>
+            <li>
+              <strong>Matched finish</strong>
+              <span>Glossy white polycarbonate that matches your switches and resists yellowing.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="profile-figure">
+          <svg class="profile-diagram" viewBox="20 0 520 330" role="img" aria-labelledby="profileTitle profileDesc">
+            <title id="profileTitle">Side view: a typical plate compared with Reinvented Works</title>
+            <desc id="profileDesc">A typical plate stands off the wall with a visible gap and an exposed screw. The Reinvented Works plate sits flat against the wall with no gap.</desc>
+            <defs>
+              <pattern id="wallHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" class="pd-hatch" />
+              </pattern>
+            </defs>
+
+            <!-- Typical plate -->
+            <g>
+              <text x="140" y="30" class="pd-title" text-anchor="middle">Typical plate</text>
+              <rect x="40" y="50" width="50" height="230" class="pd-wall" />
+              <rect x="40" y="50" width="50" height="230" fill="url(#wallHatch)" />
+              <line x1="90" y1="50" x2="90" y2="280" class="pd-wall-edge" />
+              <rect x="90" y="132" width="78" height="66" rx="6" class="pd-paddle" />
+              <rect x="100" y="80" width="12" height="170" rx="3" class="pd-plate" />
+              <rect x="90.5" y="80" width="9.5" height="170" class="pd-gap" />
+              <rect x="112" y="96" width="7" height="14" rx="2" class="pd-screw" />
+              <line x1="95" y1="262" x2="95" y2="292" class="pd-leader-warn" />
+              <text x="95" y="308" class="pd-label pd-label-warn" text-anchor="middle">Gap</text>
+              <line x1="119" y1="103" x2="160" y2="78" class="pd-leader-warn" />
+              <text x="164" y="76" class="pd-label pd-label-warn">Exposed screw</text>
+            </g>
+
+            <!-- Reinvented Works -->
+            <g>
+              <text x="420" y="30" class="pd-title" text-anchor="middle">Reinvented Works</text>
+              <rect x="320" y="50" width="50" height="230" class="pd-wall" />
+              <rect x="320" y="50" width="50" height="230" fill="url(#wallHatch)" />
+              <line x1="370" y1="50" x2="370" y2="280" class="pd-wall-edge" />
+              <rect x="370" y="132" width="78" height="66" rx="6" class="pd-paddle" />
+              <rect x="370" y="80" width="12" height="170" rx="3" class="pd-plate pd-plate-ours" />
+              <line x1="376" y1="262" x2="376" y2="292" class="pd-leader-ok" />
+              <text x="376" y="308" class="pd-label pd-label-ok" text-anchor="middle">Flush, no gap</text>
+              <line x1="382" y1="103" x2="420" y2="78" class="pd-leader-ok" />
+              <text x="424" y="76" class="pd-label pd-label-ok">No screws</text>
+            </g>
+          </svg>
+          <figcaption>Side view, not to scale.</figcaption>
+        </figure>
+      </div>
+
       <div class="container">
-        <div class="problem-inner">
-          <div class="problem-text">
-            <h2 class="section-label">The Problem</h2>
-            <p class="problem-headline">Other plates <em>protrude</em>. Ours doesn't.</p>
-            <p class="problem-body">Most cover plates are made to loosely fit every switch on the market, so they fit some switches well and others badly — leaving gaps, exposed screws, inner mounting brackets, and plates that stick out from the wall. Ours is shaped around the exact switches it covers, snaps on screwless, and sits perfectly flush — like it was built into the wall.</p>
-          </div>
-          <div class="problem-image-wrap">
-            <img src="/images/02_before_after.png" alt="Before and after comparison: competitor plate protruding vs Reinvented Works flush fit" class="problem-image" width="600" height="600" loading="lazy" />
-          </div>
-        </div>
+        <dl class="spec-row">
+          <div><dt>Size</dt><dd>128 × 128 mm</dd></div>
+          <div><dt>Fits</dt><dd>Standard US 2-gang box</dd></div>
+          <div><dt>Material</dt><dd>Polycarbonate, glossy white</dd></div>
+          <div><dt>Mounting</dt><dd>Screwless snap-on</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ══════════ DESIGN / FEATURES ══════════ -->
-    <section class="design-section" id="design">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-label">Design</p>
-          <h2 class="section-title">Designed for<br>a perfect fit.</h2>
-          <p class="section-subtitle">Every detail is deliberate — from cutouts shaped around your switches to a glossy finish that matches them.</p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card feature-card--large">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3 class="feature-title">A Perfect, Flush Fit</h3>
-            <p class="feature-desc">Shaped specifically for Kasa / TP-Link, Treatlife, Lesim, and G-Home switches, so the cutouts line up exactly and the plate sits flat against the wall with zero gap. It looks like it was installed by a professional electrician.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
-            </div>
-            <h3 class="feature-title">100% Screwless</h3>
-            <p class="feature-desc">No visible screws. No holes to patch. The plate clicks into place and stays put.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>
-            </div>
-            <h3 class="feature-title">No Inner Bracket</h3>
-            <p class="feature-desc">Completely bracketless design. One piece, no extra hardware, no extra steps.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 class="feature-title">Unbreakable Polycarbonate</h3>
-            <p class="feature-desc">Military-grade polycarbonate construction resists impacts, heat, and UV. It won't yellow, crack, or warp over time like standard ABS plastic.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-            </div>
-            <h3 class="feature-title">Glossy Matched Finish</h3>
-            <p class="feature-desc">The gloss level is tuned to match the surface finish of your smart switches for a cohesive, seamless look.</p>
-          </div>
-
-          <div class="feature-card feature-card--wide">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-            </div>
-            <div>
-              <h3 class="feature-title">128 × 128 mm Square</h3>
-              <p class="feature-desc">Precisely sized to cover a standard US 2-gang wall box while maintaining the square profile that matches your switches.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════ HOW IT WORKS ══════════ -->
-    <section class="how-section" id="how-it-works">
+    <!-- COMPATIBILITY -->
+    <section class="compat-section" id="compatibility">
       <div class="container">
         <div class="section-header section-header--center">
-          <p class="section-label">Compatibility</p>
-          <h2 class="section-title">Works with the switches<br>you already have.</h2>
-          <p class="section-subtitle">Most plates are made to loosely fit every switch, so they fit some well and others badly. Ours is shaped specifically for the switches below — so they fit exactly as intended.</p>
+          <p class="eyebrow">Compatibility</p>
+          <h2 class="section-title">Made for these switches</h2>
+          <p class="section-subtitle">Check the brand and model printed on your switch. If it's listed here, the plate fits exactly as intended.</p>
         </div>
 
-        <div class="compat-grid">
-          <div class="compat-card">
+        <ul class="compat-grid">
+          <li class="compat-card">
             <h3 class="compat-brand">Kasa / TP-Link</h3>
             <p class="compat-models">KS220 · KS230 · EP25</p>
-          </div>
-
-          <div class="compat-card">
+          </li>
+          <li class="compat-card">
             <h3 class="compat-brand">Treatlife</h3>
             <p class="compat-models">DS01 · DS02</p>
-          </div>
-
-          <div class="compat-card">
+          </li>
+          <li class="compat-card">
             <h3 class="compat-brand">Lesim</h3>
-            <p class="compat-models">Smart Paddle Series</p>
-          </div>
-
-          <div class="compat-card">
+            <p class="compat-models">Smart paddle series</p>
+          </li>
+          <li class="compat-card">
             <h3 class="compat-brand">G-Home</h3>
-            <p class="compat-models">Decorator Switch Series</p>
-          </div>
+            <p class="compat-models">Decorator switch series</p>
+          </li>
+        </ul>
 
-          <div class="compat-card compat-card--warning">
-            <div class="compat-label compat-label--warning">Not Compatible</div>
-            <h3 class="compat-brand">Bestten · Enerlites</h3>
-          </div>
-        </div>
+        <p class="compat-not"><strong>Not compatible:</strong> Bestten · Enerlites</p>
       </div>
     </section>
 
-    <!-- ══════════ INSTALL ══════════ -->
+    <!-- INSTALL -->
     <section class="install-section" id="install">
-      <div class="container">
-        <div class="install-inner">
-          <div class="install-content">
-            <p class="section-label">Installation</p>
-            <h2 class="section-title">Three steps.<br>No electrician needed.</h2>
-            <p class="install-intro">The key is a technique unique to Reinvented Works: flipping the plate smooth-side down to set switch spacing <em>before</em> you tighten anything. Takes about 5 minutes.</p>
+      <div class="container install-inner">
+        <div class="install-media">
+          <img src="/images/web/install.webp" alt="A hand pressing the Reinvented Works plate onto the wall" width="1000" height="1000" loading="lazy" />
+        </div>
 
-            <ol class="steps-list">
-              <li class="step">
-                <div class="step-num">01</div>
-                <div class="step-body">
-                  <h3 class="step-title">Remove the old plate</h3>
-                  <p class="step-desc">Unscrew and remove your existing cover plate. Then loosen the mounting screws on both switches slightly, so each switch can slide side to side.</p>
-                  <div class="step-image step-image--placeholder" role="img" aria-label="Step 1 image coming soon">Step 1 image coming soon</div>
-                </div>
-              </li>
-              <li class="step step--highlight">
-                <div class="step-num">02</div>
-                <div class="step-body">
-                  <h3 class="step-title">Set the spacing: place the plate face-down</h3>
-                  <p class="step-desc">Turn the plate over so its <strong>smooth front faces the wall</strong>, and press it flat against the wall over both switches. The back of the plate guides each switch into exactly the right position. This is the most important step — don't skip it.</p>
-                  <div class="step-image step-image--placeholder" role="img" aria-label="Step 2 image coming soon">Step 2 image coming soon</div>
-                </div>
-              </li>
-              <li class="step">
-                <div class="step-num">03</div>
-                <div class="step-body">
-                  <h3 class="step-title">Tighten, then snap it on</h3>
-                  <p class="step-desc">Holding the plate in place, tighten the mounting screws on both switches to lock their spacing. Then flip the plate face-up and press it over the switches until it clicks into place, flush with the wall.</p>
-                  <div class="step-image step-image--placeholder" role="img" aria-label="Step 3 image coming soon">Step 3 image coming soon</div>
-                </div>
-              </li>
-            </ol>
+        <div class="install-content">
+          <p class="eyebrow">Install</p>
+          <h2 class="section-title">On the wall in about 5 minutes</h2>
+          <p class="section-subtitle">All you need is a screwdriver.</p>
 
-            <div class="remove-tip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
-              <p><strong>To remove:</strong> Insert a flathead screwdriver into either of the two release slits on the bottom edge and gently lever up.</p>
-            </div>
-          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="step-title">Remove the old plate</h3>
+                <p>Unscrew your old cover plate, then loosen both switch mounting screws slightly so the switches can slide.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="step-title">Set the spacing</h3>
+                <p>Hold the new plate face-down, smooth side against the wall, over both switches. It lines each switch up with its cutout.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="step-title">Tighten and snap on</h3>
+                <p>Tighten the switch screws, flip the plate face-up and press it on until it clicks flush.</p>
+              </div>
+            </li>
+          </ol>
 
-          <div class="install-image-wrap">
-            <img src="/images/07_install_image.png" alt="image of the installation process for Reinvented Works cover plate" class="install-image" width="600" height="600" loading="lazy" />
-          </div>
+          <p class="tip"><strong>To remove it:</strong> put a flathead screwdriver in either slot on the bottom edge and gently lever up.</p>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ GALLERY ══════════ -->
-    <section class="gallery-section" id="gallery">
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery" aria-labelledby="galleryTitle">
       <div class="container">
         <div class="section-header section-header--center">
-          <p class="section-label">Gallery</p>
-          <h2 class="section-title">In the home.</h2>
-          <p class="section-subtitle">See how it looks installed in real living spaces.</p>
+          <p class="eyebrow">In the home</p>
+          <h2 class="section-title" id="galleryTitle">Looks like it came with the wall</h2>
         </div>
 
         <div class="gallery-grid">
-          <div class="gallery-item gallery-item--tall">
-            <img src="/images/03_lifestyle_pantry.png" alt="Reinvented Works plate installed on a pantry cabinet" loading="lazy" width="600" height="600" />
-            <div class="gallery-overlay"><span>Pantry</span></div>
-          </div>
-          <div class="gallery-item">
-            <img src="/images/04_lifestyle_kitchen.png" alt="Reinvented Works plate installed in a kitchen" loading="lazy" width="600" height="600" />
-            <div class="gallery-overlay"><span>Kitchen</span></div>
-          </div>
-          <div class="gallery-item">
-            <img src="/images/05_lifestyle_bathroom.png" alt="Reinvented Works plate installed on a marble bathroom wall" loading="lazy" width="600" height="600" />
-            <div class="gallery-overlay"><span>Bathroom</span></div>
-          </div>
-          <div class="gallery-item gallery-item--wide">
-            <img src="/images/06_lifestyle_living_room.png" alt="Reinvented Works plate installed in a living room" loading="lazy" width="600" height="600" />
-            <div class="gallery-overlay"><span>Living Room</span></div>
-          </div>
+          <figure class="gallery-item gallery-item--tall">
+            <img src="/images/web/pantry.webp" alt="Plate installed beside a pantry cabinet" width="1000" height="1000" loading="lazy" />
+            <figcaption>Pantry</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="/images/web/kitchen.webp" alt="Plate installed in a kitchen" width="1000" height="1000" loading="lazy" />
+            <figcaption>Kitchen</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="/images/web/bathroom.webp" alt="Plate installed on a marble bathroom wall" width="1000" height="1000" loading="lazy" />
+            <figcaption>Bathroom</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--wide">
+            <img src="/images/web/living-room.webp" alt="Close-up of the plate installed in a living room" width="1400" height="1400" loading="lazy" />
+            <figcaption>Living room</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ FAQ ══════════ -->
+    <!-- FAQ -->
     <section class="faq-section" id="faq">
-      <div class="container">
-        <div class="faq-inner">
-          <div class="faq-header">
-            <p class="section-label">FAQ</p>
-            <h2 class="section-title">Common questions.</h2>
-          </div>
+      <div class="container faq-inner">
+        <div class="faq-header">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">Questions</h2>
+        </div>
 
-          <div class="faq-list">
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>Does this work with all smart switches?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>No — and that's on purpose. Most plates are made to loosely fit every switch, so they fit some well and others badly. Ours is designed specifically for Kasa / TP-Link (KS220, KS230, EP25), Treatlife (DS01, DS02), Lesim smart paddle, and G-Home decorator switches, and fits them exactly as intended. If you're unsure, check the compatibility section above before purchasing.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>Will this cover a standard US 2-gang wall box?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>Yes. The plate is 128 × 128 mm — sized precisely to cover a standard US 2-gang electrical box with the switches installed side by side.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>Do I need any tools to install it?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>You'll need a screwdriver to tighten the switch mounting screws during the spacing step — that's it. No tools are needed to attach or remove the cover plate itself. To remove, just use a flathead screwdriver in one of the two bottom release slits.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>What are those two slots on the bottom of the plate?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>Those are the flathead release slits. There are two of them — spaced about a third from each edge of the plate bottom. Insert a flathead screwdriver into either one and gently lever upward to pop the plate off the wall without damaging it or the switches.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>Why does it need to be placed smooth-side down during install?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>This is the key installation technique that makes the flush fit possible. By laying the plate face-down over both switches before tightening them, you let the plate itself dictate the exact horizontal position of each switch. When you then flip the plate over and snap it on, both switches align perfectly with the cutouts — no gaps, no adjustments needed.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>What material is the plate made from?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>Unbreakable polycarbonate with a glossy white finish. Polycarbonate is significantly stronger and more heat-resistant than the standard ABS plastic used by most competitors. It won't yellow or crack over time.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>Why don't competitors have flush fit options?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
-              </summary>
-              <div class="faq-answer">
-                <p>Most cover plates on the market — like those from Bestten and Enerlites — are made to fit as many switch brands as possible. That general approach means they fit some switches well and others badly, often with exposed screws, an inner mounting bracket, or a plate that sits off the wall. Our plate was designed from scratch specifically to fill this gap.</p>
-              </div>
-            </details>
-
-          </div>
+        <div class="faq-list">
+          <details class="faq-item" name="faq">
+            <summary>Which switches does it fit?</summary>
+            <p>Kasa / TP-Link KS220, KS230 and EP25, Treatlife DS01 and DS02, Lesim smart paddle switches and G-Home decorator switches. Other brands aren't guaranteed to fit, so check your model against the <a href="#compatibility">compatibility list</a> before you buy.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Will it fit my wall box?</summary>
+            <p>It fits a standard US 2-gang electrical box with two switches side by side. The plate measures 128 × 128 mm.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Do I need to turn off the power?</summary>
+            <p>You're only replacing the cover plate and adjusting the switch mounting screws, so you don't touch any wiring. If you're unsure, switch off the breaker first.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>How do I take the plate off?</summary>
+            <p>There are two small slots on the bottom edge. Put a flathead screwdriver into either one and gently lever up. The plate pops off without damaging the wall or the switches.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>What is it made of?</summary>
+            <p>Glossy white polycarbonate. It's stronger and more heat-resistant than the ABS plastic most plates use, and it won't yellow or crack over time.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ CTA BANNER ══════════ -->
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container">
-        <div class="cta-inner">
-          <div class="cta-content">
-            <h2 class="cta-title">Ready to upgrade your wall?</h2>
-            <p class="cta-body">Available now on Amazon. Fits in minutes, looks custom for years.</p>
-          </div>
-          <a href="#" class="btn btn-primary btn-lg">Buy on Amazon</a>
+    <!-- CTA -->
+    <section class="cta-section" aria-label="Buy">
+      <div class="container cta-inner">
+        <div>
+          <h2 class="cta-title">Ready for a cleaner wall?</h2>
+          <p class="cta-body">Available on Amazon.</p>
         </div>
+        <a href="https://www.amazon.com/s?k=Reinvented+Works+switch+plate" class="btn btn-light btn-lg" target="_blank" rel="noopener">Buy on Amazon</a>
       </div>
     </section>
 
   </main>
 
-  <!-- ══════════ FOOTER ══════════ -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <p class="footer-brandname">Reinvented Works</p>
-          <p class="footer-tagline">Flush fit. Screwless. Seamless.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#design">Design</a>
-          <a href="#how-it-works">Compatibility</a>
-          <a href="#install">Install</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <p class="footer-legal">&copy; 2026 Reinvented Works. All rights reserved.</p>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Reinvented Works</p>
+        <p class="footer-tagline">Designed in Chicago, IL</p>
       </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#fit">Why it fits</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="footer-legal">&copy; 2026 Reinvented Works</p>
     </div>
   </footer>
 
   <script src="/script.js"></script>
-<script data-pplx-inline-edit>
-(function () {
-  if (window === window.top) return;
-
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
-  const MAX_FONT_BYTES = 500 * 1024;
-  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-  let scrollForwarding = false;
-  let scrollRaf = 0;
-  let trustedTopOrigin = null;
-
-  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-  // across multiple labels.
-  function matchesAllowedOrigin(origin) {
-    if (!origin) return false;
-    for (const entry of allowedParentOrigins) {
-      if (!entry.includes("*")) {
-        if (entry === origin) return true;
-        continue;
-      }
-      const pattern = new RegExp(
-        "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
-      );
-      if (pattern.test(origin)) return true;
-    }
-    return false;
-  }
-
-  // Trust decision: when the sender is same-origin-visible (event.origin is a
-  // real origin like https://www.perplexity.ai) we trust event.origin directly.
-  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-  // broker's stamped `parentOrigin` to identify the top window. The fallback
-  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-  // on the response path (see postToTrustedTop) to ensure replies can't be
-  // delivered to anyone but the actual top window of that claimed origin.
-  function getTrustedParentOrigin(event) {
-    const forwardedParentOrigin =
-      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
-    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
-    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-  }
-
-  // All responses go to window.top with targetOrigin = the allowlisted origin.
-  // An attacker that iframes us inside their own null-origin broker can claim
-  // any parentOrigin they like, but the browser will drop the reply whenever
-  // the real top's origin doesn't match — so the screenshot never leaves.
-  function postToTrustedTop(message) {
-    if (!trustedTopOrigin) return;
-    try {
-      window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
-  }
-
-  function inlineAll(original, clone) {
-    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-    try {
-      const computedStyle = getComputedStyle(original);
-      // cssText on a computed style is the serialized declaration in modern
-      // Chromium/Safari — a single read beats enumerating ~400 longhand
-      // properties. Firefox returns "" here, so we fall back on empty.
-      const serialized = computedStyle.cssText;
-      if (serialized) {
-        clone.style.cssText = serialized;
-      } else {
-        const parts = new Array(computedStyle.length);
-        for (let index = 0; index < computedStyle.length; index += 1) {
-          const property = computedStyle[index];
-          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
-        }
-        clone.style.cssText = parts.join("");
-      }
-    } catch (_error) {}
-
-    const originalChildren = original.children;
-    const clonedChildren = clone.children;
-    for (
-      let index = 0;
-      index < originalChildren.length && index < clonedChildren.length;
-      index += 1
-    ) {
-      inlineAll(originalChildren[index], clonedChildren[index]);
-    }
-  }
-
-  function extractFontUrl(srcValue) {
-    const matches = [
-      ...srcValue.matchAll(
-        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-      ),
-    ];
-    if (matches.length === 0) return null;
-    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
-    if (woff2) return woff2[1];
-    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
-    if (woff) return woff[1];
-    return matches[0][1];
-  }
-
-  // Cache resolved font URL -> data URI across captures. Fonts on a page
-  // essentially never change, and a batch run emits multiple captures back to
-  // back — without this we'd refetch + re-base64 every time.
-  const fontDataUriCache = new Map();
-  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-  async function fetchAsDataUri(url) {
-    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-    let dataUri = null;
-    try {
-      const response = await fetch(url, { mode: "cors", credentials: "omit" });
-      if (response.ok) {
-        const blob = await response.blob();
-        if (blob.size <= MAX_FONT_BYTES) {
-          dataUri = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () =>
-              resolve(typeof reader.result === "string" ? reader.result : null);
-            reader.onerror = () => resolve(null);
-            reader.readAsDataURL(blob);
-          });
-        }
-      }
-    } catch (_error) {
-      dataUri = null;
-    }
-    fontDataUriCache.set(url, dataUri);
-    return dataUri;
-  }
-
-  function collectFontFaceRuleTexts() {
-    const rules = [];
-    for (const sheet of document.styleSheets) {
-      let cssRules;
-      try {
-        cssRules = sheet.cssRules;
-      } catch (_error) {
-        continue;
-      }
-      if (!cssRules) continue;
-      for (const rule of cssRules) {
-        const cssText = rule.cssText || "";
-        if (cssText.startsWith("@font-face")) rules.push(cssText);
-      }
-    }
-    return rules;
-  }
-
-  async function buildInlinedFontCss() {
-    const ruleTexts = collectFontFaceRuleTexts();
-    if (ruleTexts.length === 0) return null;
-
-    const resolved = ruleTexts.map((cssText) => {
-      if (!SRC_DECLARATION_RE.test(cssText)) return null;
-      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-      if (!srcMatch) return null;
-      const url = extractFontUrl(srcMatch[1]);
-      if (!url) return null;
-      try {
-        return { cssText, url: new URL(url, document.baseURI).href };
-      } catch (_error) {
-        return null;
-      }
-    });
-
-    const dataUris = await Promise.all(
-      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
-    );
-
-    const inlined = [];
-    let totalBytes = 0;
-    for (let index = 0; index < resolved.length; index += 1) {
-      const entry = resolved[index];
-      const dataUri = dataUris[index];
-      if (!entry || !dataUri) continue;
-      const approxBytes = dataUri.length * 0.75;
-      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-      totalBytes += approxBytes;
-      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
-    }
-    return inlined.length > 0 ? inlined.join("\n") : null;
-  }
-
-  function stripExternal(clone) {
-    const images = clone.querySelectorAll("img");
-    for (let index = 0; index < images.length; index += 1) {
-      const src = images[index].getAttribute("src");
-      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
-    }
-
-    const elements = clone.querySelectorAll("*");
-    for (let index = 0; index < elements.length; index += 1) {
-      const style = elements[index].style.cssText;
-      if (style && style.includes("url(")) {
-        elements[index].style.cssText = style.replace(
-          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-          "none",
-        );
-      }
-    }
-  }
-
-  function emitScroll() {
-    scrollRaf = 0;
-    if (!scrollForwarding) return;
-    postToTrustedTop({
-      type: "INLINE_EDIT_SCROLL",
-      scrollX: window.scrollX,
-      scrollY: window.scrollY,
-    });
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollForwarding || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(emitScroll);
-    },
-    { passive: true, capture: true },
-  );
-
-  async function handleCaptureRequest(event) {
-    const requestId = event.data.requestId;
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    function postResult(dataUrl) {
-      postToTrustedTop({
-        type: "INLINE_EDIT_SCREENSHOT_RESULT",
-        requestId,
-        dataUrl,
-        scrollX,
-        scrollY,
-      });
-    }
-
-    try {
-      // Wait for any pending web fonts to resolve so both inline metrics and
-      // the @font-face inlining below see the same loaded faces.
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch (_error) {}
-      }
-
-      const clone = document.documentElement.cloneNode(true);
-      inlineAll(document.documentElement, clone);
-
-      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
-      for (let index = 0; index < removedNodes.length; index += 1) {
-        removedNodes[index].remove();
-      }
-
-      stripExternal(clone);
-
-      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-      // can resolve them — external font URLs aren't fetched during
-      // foreignObject rendering, which would otherwise force a fallback face
-      // and change text metrics.
-      const inlinedFontCss = await buildInlinedFontCss();
-      if (inlinedFontCss) {
-        const styleEl = document.createElement("style");
-        styleEl.textContent = inlinedFontCss;
-        const head = clone.querySelector("head");
-        if (head) head.appendChild(styleEl);
-        else clone.insertBefore(styleEl, clone.firstChild);
-      }
-
-      const html = new XMLSerializer().serializeToString(clone);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        '<foreignObject width="100%" height="100%">' +
-        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-        html +
-        "</div></div></foreignObject></svg>";
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        postResult(canvas.toDataURL("image/png"));
-      };
-      image.onerror = function () {
-        postResult(null);
-      };
-      image.src = svgUrl;
-    } catch (_error) {
-      postResult(null);
-    }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!event.data) return;
-    // Only accept messages from the direct parent frame. Blocks sibling /
-    // unrelated-window postMessage senders that could otherwise reach us.
-    if (event.source !== window.parent) return;
-
-    const trustedParentOrigin = getTrustedParentOrigin(event);
-    if (!trustedParentOrigin) return;
-    trustedTopOrigin = trustedParentOrigin;
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-      scrollForwarding = true;
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-      scrollForwarding = false;
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
-      return;
-    }
-
-    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-    handleCaptureRequest(event);
-  });
-})();
-
-</script></body>
+</body>
 </html>

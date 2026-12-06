@@ -1,143 +1,99 @@
-/* ══════════════════════════════════════════════════
-REINVENTED WORKS — script.js
-══════════════════════════════════════════════════ */
-
+/* Reinvented Works — site behaviour */
 (function () {
   'use strict';
 
-  /* ── Theme toggle ── */
-  const themeToggle = document.querySelector('[data-theme-toggle]');
-  const root = document.documentElement;
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.setAttribute('data-theme', currentTheme);
-  updateThemeIcon();
-  updateLogoImage();
+  /* ── Theme (the initial theme is set inline in <head>) ── */
+  var toggle = document.querySelector('[data-theme-toggle]');
+  var logo = document.querySelector('.logo-img');
+  var SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  var MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
-  themeToggle && themeToggle.addEventListener('click', () => {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', currentTheme);
-    themeToggle.setAttribute('aria-label', 'Switch to ' + (currentTheme === 'dark' ? 'light' : 'dark') + ' mode');
-    updateThemeIcon();
-    updateLogoImage();
-  });
-
-  function updateThemeIcon() {
-    if (!themeToggle) return;
-    themeToggle.innerHTML = currentTheme === 'dark'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  }
-
-  function updateLogoImage() {
-    const logo = document.querySelector('.logo-img');
-    if (!logo) return;
-    const lightSrc = logo.dataset.light || logo.getAttribute('src');
-    const darkSrc = logo.dataset.dark || lightSrc;
-    const target = currentTheme === 'dark' ? darkSrc : lightSrc;
-    if (target && logo.getAttribute('src') !== target) {
-      logo.setAttribute('src', target);
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (toggle) {
+      toggle.innerHTML = theme === 'dark' ? SUN : MOON;
+      toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
     }
+    if (logo) logo.src = theme === 'dark' ? logo.dataset.dark : logo.dataset.light;
   }
 
-  /* ── Sticky header scroll shadow ── */
-  const header = document.getElementById('header');
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  /* ── Header shadow on scroll ── */
+  var header = document.getElementById('header');
   if (header) {
-    let lastY = 0;
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y > 8) {
-        header.classList.add('header--scrolled');
-      } else {
-        header.classList.remove('header--scrolled');
-      }
-      lastY = y;
-    }, { passive: true });
+    var onScroll = function () { header.classList.toggle('header--scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   /* ── Mobile menu ── */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav  = document.getElementById('mobileNav');
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileNav = document.getElementById('mobileNav');
+
+  function setMenu(open) {
+    if (!menuToggle || !mobileNav) return;
+    mobileNav.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
 
   if (menuToggle && mobileNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      mobileNav.setAttribute('aria-hidden', String(!isOpen));
+    menuToggle.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+    mobileNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
     });
-
-    // Close on nav link click
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        mobileNav.setAttribute('aria-hidden', 'true');
-      });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !mobileNav.hidden) { setMenu(false); menuToggle.focus(); }
+    });
+    window.matchMedia('(min-width: 821px)').addEventListener('change', function (e) {
+      if (e.matches) setMenu(false);
     });
   }
 
-  /* ── Scroll-reveal animations ── */
-  const fadeEls = document.querySelectorAll(
-    '.feature-card, .compat-card, .step, .faq-item, .gallery-item'
-  );
+  if (!('IntersectionObserver' in window)) return;
 
-  fadeEls.forEach(el => el.classList.add('fade-up'));
+  /* ── Highlight the nav link for the section in view ── */
+  var navLinks = document.querySelectorAll('.nav-link');
+  var sections = Array.prototype.map.call(navLinks, function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          // Stagger siblings within the same parent
-          const siblings = [...entry.target.parentElement.children].filter(c => c.classList.contains('fade-up'));
-          const idx = siblings.indexOf(entry.target);
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, idx * 60);
-          observer.unobserve(entry.target);
-        }
+  var navObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    fadeEls.forEach(el => observer.observe(el));
-  } else {
-    // Fallback: show immediately
-    fadeEls.forEach(el => el.classList.add('visible'));
-  }
-
-  /* ── Smooth active nav highlight on scroll ── */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  if (sections.length && navLinks.length) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            link.style.color = '';
-            link.style.fontWeight = '';
-          });
-          const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
-          if (active) {
-            active.style.color = 'var(--color-accent)';
-            active.style.fontWeight = '600';
-          }
-        }
-      });
-    }, { threshold: 0.35 });
-
-    sections.forEach(s => sectionObserver.observe(s));
-  }
-
-  /* ── FAQ: close others when one opens ── */
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    item.addEventListener('toggle', () => {
-      if (item.open) {
-        faqItems.forEach(other => {
-          if (other !== item && other.open) other.open = false;
-        });
-      }
     });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(function (s) { navObserver.observe(s); });
+
+  /* ── Gentle reveal on scroll ── */
+  if (reduceMotion) return;
+  var revealEls = document.querySelectorAll('.compat-card, .step, .gallery-item, .profile-figure');
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(function (el) {
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    }
   });
-
 })();

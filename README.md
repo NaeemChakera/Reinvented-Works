@@ -13,30 +13,35 @@ This project is a lightweight front-end landing page built with:
 
 The page includes:
 
-- hero section and product messaging
-- feature highlights
-- comparison against competing switch plates
-- product gallery and FAQ
-- light/dark theme toggle
-- responsive mobile navigation
+- hero with the main buy button
+- "Why it fits" side-view comparison and key specs
+- compatibility list
+- 3-step install guide
+- photo gallery and FAQ
+- light/dark theme (remembered per visitor) and mobile menu
 
 ## Project Structure
 
 - `index.html` — main page structure and content
 - `style.css` — layout, theme, responsive styling, and UI components
 - `script.js` — theme switch, navigation behavior, and simple interactions
-- `images/` — product and brand assets
+- `images/` — original full-size product and brand assets
+- `images/web/` — compressed versions the page actually loads (WebP photos, logos, social preview image)
+- `favicon.png`, `apple-touch-icon.png` — browser and home-screen icons
+
+## Updating the Amazon link
+
+Every "Buy on Amazon" button uses the same URL. Search `index.html` for `amazon.com` and replace each one (there are 4) with the product listing URL.
 
 ## Local Development
 
-Because this is a static website, you can view it by opening `index.html` directly in a browser.
-
-For a cleaner local preview, run a simple local server from the project folder:
+Preview the site with a simple local server:
 
 ```bash
-cd "c:\Users\NaeemsLaptop\OneDrive - Colostate\Documents\GitHub\Reinvented-Works"
 python -m http.server 8000
 ```
+
+Run it from the project folder. Asset paths start with `/`, so open the site through the server rather than double-clicking `index.html`.
 
 Then open:
 
