@@ -403,15 +403,23 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
   background: var(--color-surface);
   border-block: 1px solid var(--color-border);
 }
-.install-inner {
+.steps {
   display: grid;
-  grid-template-columns: 0.9fr 1fr;
-  gap: clamp(var(--space-8), 5vw, var(--space-16));
-  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10, 2.5rem);
+  list-style: none;
+  padding: 0;
 }
-.install-media img { width: 100%; border-radius: var(--radius-xl); aspect-ratio: 1; object-fit: cover; }
-.steps { display: grid; gap: var(--space-5); margin-top: var(--space-8); counter-reset: step; }
-.step { display: flex; gap: var(--space-4); align-items: flex-start; }
+.step { display: flex; flex-direction: column; gap: var(--space-4); }
+.step-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg);
+}
+.step-body { display: flex; gap: var(--space-4); align-items: flex-start; }
 .step-num {
   flex-shrink: 0;
   width: 32px; height: 32px;
@@ -427,7 +435,9 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 .step-title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-1); }
 .step p { color: var(--color-text-muted); font-size: var(--text-sm); }
 .tip {
-  margin-top: var(--space-8);
+  margin: var(--space-8) auto 0;
+  text-align: center;
+  width: fit-content;
   padding: var(--space-4) var(--space-5);
   background: var(--color-bg);
   border-radius: var(--radius-md);
@@ -524,7 +534,9 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
-  .hero-inner, .fit-inner, .install-inner, .faq-inner { grid-template-columns: 1fr; }
+  .hero-inner, .fit-inner, .faq-inner { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+  .step-img { aspect-ratio: 4 / 3; }
   .hero-media { order: -1; }
   .hero-image { max-width: 440px; }
   .compat-grid { grid-template-columns: repeat(2, 1fr); }
