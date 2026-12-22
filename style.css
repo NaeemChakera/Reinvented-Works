@@ -419,6 +419,16 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
   border-radius: var(--radius-xl);
   background: var(--color-bg);
 }
+/* Step drawings */
+.step-drawing { display: block; background: var(--color-bg); }
+.sd-wall { fill: var(--color-bg); }
+.sd-switch rect { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 2; }
+.sd-screw circle { fill: var(--color-text-faint); }
+.sd-paddle rect { fill: var(--color-surface); stroke: var(--color-text-muted); stroke-width: 1.5; }
+.sd-plate { fill: var(--color-accent); fill-opacity: 0.12; stroke: var(--color-accent); stroke-width: 3; stroke-dasharray: 10 7; }
+.sd-plate--on { fill: var(--color-surface); fill-opacity: 1; stroke-dasharray: none; }
+.sd-arrow path { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sd-label { font: 600 17px var(--font-body); fill: var(--color-text-muted); text-anchor: middle; }
 .step-body { display: flex; gap: var(--space-4); align-items: flex-start; }
 .step-num {
   flex-shrink: 0;
@@ -536,7 +546,7 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 @media (max-width: 960px) {
   .hero-inner, .fit-inner, .faq-inner { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
-  .step-img { aspect-ratio: 4 / 3; }
+  .step-drawing { aspect-ratio: 1; }
   .hero-media { order: -1; }
   .hero-image { max-width: 440px; }
   .compat-grid { grid-template-columns: repeat(2, 1fr); }
