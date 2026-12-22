@@ -361,7 +361,9 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 .pd-paddle { fill: var(--color-surface); stroke: var(--color-text-muted); stroke-width: 2.5; stroke-linejoin: round; }
 .pd-plate { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2.5; }
 .pd-plate-ours { stroke: var(--color-accent); stroke-width: 3; }
-.pd-base { fill: var(--color-warn-border); stroke: var(--color-warn-text); stroke-width: 2; }
+.pd-base { fill: var(--color-surface-2); stroke: var(--color-text-muted); stroke-width: 2; }
+.pd-label-muted { fill: var(--color-text-muted); }
+.pd-leader-muted { stroke: var(--color-text-muted); stroke-width: 1.5; }
 .pd-gap { fill: var(--color-warn-border); opacity: 0.8; }
 .pd-screw { fill: var(--color-text-muted); }
 .pd-label { font-size: 18px; font-weight: 700; }
