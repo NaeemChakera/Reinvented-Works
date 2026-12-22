@@ -355,6 +355,9 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
 .pd-wall { fill: var(--color-surface-2); }
 .pd-hatch { stroke: var(--color-border); stroke-width: 3; }
 .pd-wall-edge { stroke: var(--color-text-muted); stroke-width: 2; }
+.pd-box { fill: var(--color-bg); stroke: var(--color-text-faint); stroke-width: 2; }
+.pd-body { fill: var(--color-surface); stroke: var(--color-text-faint); stroke-width: 2; }
+.pd-yoke { fill: var(--color-text-muted); }
 .pd-paddle { fill: var(--color-surface); stroke: var(--color-text-muted); stroke-width: 2; }
 .pd-plate { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2.5; }
 .pd-plate-ours { stroke: var(--color-accent); stroke-width: 3; }
