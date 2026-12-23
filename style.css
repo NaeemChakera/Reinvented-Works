@@ -576,3 +576,40 @@ section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
   .gallery-item--wide { grid-column: span 1; }
   .footer-nav { margin-left: 0; }
 }
+
+/* Angled comparison (Why it fits) */
+.iso-figure {
+  margin-top: var(--space-8);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(var(--space-4), 3vw, var(--space-8));
+}
+.iso-figure figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
+.iso-panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.iso-diagram { width: 100%; height: auto; font-family: var(--font-body); }
+.iv-title { font-family: var(--font-display); font-size: 11px; font-weight: 700; fill: var(--color-text); }
+.iv-title-ours { fill: var(--color-accent); }
+.iv-wall { fill: var(--color-surface-2); }
+.iv-shadow { fill: #000; opacity: .07; }
+.iv-edge, .iv-pside { stroke: var(--color-text-faint); stroke-width: .4; stroke-linejoin: round; }
+.iv-edge-l, .iv-pside-l { fill: var(--color-surface-2); }
+.iv-edge-t, .iv-pside-t { fill: var(--color-surface); }
+.iv-edge-b, .iv-edge-r, .iv-pside-b, .iv-pside-r { fill: var(--color-border); }
+.iv-gap { fill: #000; opacity: .6; }
+.iv-base { stroke: var(--color-text-muted); stroke-width: .4; }
+.iv-base-l, .iv-base-b, .iv-base-r { fill: var(--color-border); }
+.iv-base-t { fill: var(--color-surface-2); }
+.iv-void { fill: #000; opacity: .75; }
+.iv-hole-r, .iv-hole-l, .iv-hole-t { fill: var(--color-text-faint); }
+.iv-hole-b { fill: var(--color-border); }
+.iv-front, .iv-paddle { fill: var(--color-surface); stroke: var(--color-text-faint); stroke-width: .5; stroke-linejoin: round; }
+.iv-label, .iv-label-warn, .iv-label-ok { font-size: 8px; font-weight: 600; fill: var(--color-text-muted); }
+.iv-label-warn { fill: var(--color-warn-text); }
+.iv-label-ok { fill: var(--color-accent); }
+.iv-leader, .iv-leader-warn, .iv-leader-ok { fill: none; stroke: var(--color-text-muted); stroke-width: .6; }
+.iv-leader-warn { stroke: var(--color-warn-text); }
+.iv-leader-ok { stroke: var(--color-accent); }
+@media (max-width: 560px) {
+  .iso-panels { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+}
